@@ -134,3 +134,20 @@ if systeme in ["Dégressif", "Comparer les 2"]:
 st.success(f"Vérification : Total annuités = {vo-vr:,.0f} | VNC finale = {vr:,.0f} | Coefficient utilisé = {coeff}")
 st.markdown("---")
 st.markdown("**Comment corriger un nouvel exercice ?** Change juste la VO, la durée, la date et le système en haut. Le tableau se corrige tout seul.")
+
+# --- AJOUT : PHOTO DE L'EXERCICE ---
+st.divider()
+st.header("📸 Photographier l'exercice")
+st.write("Prends en photo ton exercice, puis regarde-le ici pour recopier les chiffres en haut.")
+
+photo = st.camera_input("Prends la photo ici")
+fichier = st.file_uploader("Ou choisis une photo dans ta galerie", type=["jpg","png","jpeg"])
+
+if photo is not None:
+    st.image(photo, caption="Voici ton exercice", use_container_width=True)
+    st.success("Photo bien reçue ! Recopie les chiffres en haut pour calculer.")
+elif fichier is not None:
+    st.image(fichier, caption="Voici ton exercice", use_container_width=True)
+    st.success("Photo bien reçue ! Recopie les chiffres en haut pour calculer.")
+else:
+    st.info("Pas encore de photo. Prends-en une.")
