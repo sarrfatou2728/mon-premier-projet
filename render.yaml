@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: correcteur-amortissement
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: BILLING_API_URL
+        fromService:
+          type: web
+          name: correcteur-facturation
+          property: host
+  - type: web
+    name: correcteur-facturation
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python billing_api.py
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PRICE_ID
+        sync: false
